@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>KidsEnglish Academy — Telefon, Planshet va PC uchun</title>
+
+    <!-- Brauzer tabidagi logo (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236C5CE7'/%3E%3Cstop offset='100%25' stop-color='%233A86FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23FFBF69'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' font-family='sans-serif'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #2EC4B6;
+            --accent: #FFBF69;
+            --purple: #6C5CE7;
+            --blue: #3A86FF;
+            --green: #2ECC71;
+            --dark: #1E272E;
+            --bg-gradient: linear-gradient(135deg, #E0F7FA 0%, #F3E5F5 50%, #FFFDE7 100%);
+            --radius-lg: 26px;
+            --radius-md: 20px;
+            --radius-sm: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            min-height: 100dvh;
+            background: var(--bg-gradient);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            touch-action: manipulation;
+        }
+
+        button, .card, .phrase-card, .option-btn, .filter-pill {
+            touch-action: manipulation;
+        }
+
+        /* ==================== HEADER (PC / TABLET / MOBILE) ==================== */
+        header {
+            background: linear-gradient(120deg, var(--purple), var(--blue));
+            color: white;
+            padding: 14px clamp(14px, 3vw, 32px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 18px rgba(108, 92, 231, 0.24);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+            background: rgba(255, 255, 255, 0.22);
+            width: clamp(44px, 6vw, 54px);
+            height: clamp(44px, 6vw, 54px);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            min-width: 0;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.05rem, 2.2vw, 1.55rem);
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand p {
+            font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+            opacity: 0.92;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: clamp(0.92rem, 1.6vw, 1.15rem);
+            box-shadow: 0 3px 0 #e09f3e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .voice-status {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .main-nav {
+            max-width: 1200px;
+            width: 100%;
+            margin: 16px auto 6px;
+            padding: 0 clamp(10px, 2.5vw, 24px);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: clamp(8px, 1.5vw, 14px);
+        }
+
+        .nav-btn {
+            background: white;
+            border: 3px solid transparent;
+            border-radius: var(--radius-md);
+            padding: clamp(10px, 1.5vw, 14px) 8px;
+            font-size: clamp(0.82rem, 1.35vw, 1.05rem);
+            font-weight: bold;
+            color: var(--dark);
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 68px;
+        }
+
+        .nav-btn span.nav-icon {
+            font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+            line-height: 1;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--purple);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary), #ff8e72);
+            color: white;
+            box-shadow: 0 4px 0 #c94a4a;
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 8px auto 28px;
+            padding: 0 clamp(10px, 2.5vw, 24px);
+            flex: 1;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-lg);
+            padding: clamp(16px, 3vw, 30px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+            border: 3px solid #ffffff;
+            display: none;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(16px, 2.5vw, 24px);
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+            color: var(--purple);
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: #555;
+            font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+            line-height: 1.45;
+        }
+
+        /* ==================== FILTER PILLS ==================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: clamp(16px, 2.5vw, 22px);
+        }
+
+        .filter-pill {
+            padding: 8px 15px;
+            border-radius: 25px;
+            border: 2px solid var(--secondary);
+            background: white;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: clamp(0.82rem, 1.3vw, 0.96rem);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* ==================== CARDS GRID (RESPONSIVE) ==================== */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(135px, 22vw, 185px), 1fr));
+            gap: clamp(10px, 1.8vw, 18px);
+        }
+
+        .card {
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-radius: var(--radius-md);
+            padding: clamp(12px, 2vw, 18px) clamp(8px, 1.2vw, 14px);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--purple);
+            background: #FFFFFF;
+            box-shadow: 0 8px 18px rgba(108, 92, 231, 0.14);
+        }
+
+        .card:active {
+            transform: scale(0.96);
+        }
+
+        .card.speaking {
+            border-color: var(--green);
+            background: #E8F8F5;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.25);
+        }
+
+        .card-emoji {
+            font-size: clamp(2.5rem, 5vw, 3.6rem);
+            line-height: 1.15;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .card-letter {
+            font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.05;
+        }
+
+        .card-eng {
+            font-size: clamp(1.02rem, 1.8vw, 1.3rem);
+            font-weight: bold;
+            color: var(--purple);
+            margin-top: 4px;
+            word-break: break-word;
+        }
+
+        .card-uz {
+            font-size: clamp(0.82rem, 1.35vw, 0.95rem);
+            color: #576574;
+            margin-top: 2px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            margin-top: 7px;
+            font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+            background: #EEF2FF;
+            color: var(--blue);
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* ==================== SPEAKING SECTION ==================== */
+        .phrases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: clamp(12px, 1.8vw, 16px);
+        }
+
+        .phrase-card {
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-left: 7px solid var(--blue);
+            border-radius: var(--radius-md);
+            padding: clamp(12px, 2vw, 18px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .phrase-card:hover {
+            border-color: var(--blue);
+            background: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .phrase-card.speaking {
+            border-color: var(--green);
+            background: #E8F8F5;
+        }
+
+        .phrase-emoji {
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            flex-shrink: 0;
+        }
+
+        .phrase-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .phrase-eng {
+            font-size: clamp(1rem, 1.7vw, 1.22rem);
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .phrase-pron {
+            font-size: clamp(0.78rem, 1.25vw, 0.88rem);
+            color: var(--purple);
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .phrase-uz {
+            font-size: clamp(0.84rem, 1.35vw, 0.95rem);
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .listen-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #235ec4;
+            flex-shrink: 0;
+        }
+
+        /* ==================== 15-QUESTION ANIMAL TEST ==================== */
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .test-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: clamp(0.92rem, 1.6vw, 1.12rem);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #E2E8F0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--green));
+            transition: width 0.35s ease;
+            border-radius: 20px;
+        }
+
+        .question-card {
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-radius: var(--radius-lg);
+            padding: clamp(16px, 3vw, 28px);
+            text-align: center;
+        }
+
+        .question-type-pill {
+            display: inline-block;
+            background: #FFF3CD;
+            color: #856404;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-title {
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            color: var(--dark);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .audio-test-btn {
+            background: linear-gradient(135deg, var(--purple), var(--blue));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #4834d4;
+            margin-bottom: 18px;
+        }
+
+        .audio-test-btn:active {
+            transform: translateY(2px);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(10px, 1.8vw, 16px);
+            margin-top: 8px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #CBD5E1;
+            border-radius: var(--radius-md);
+            padding: clamp(12px, 2vw, 18px) 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 105px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            border-color: var(--green);
+            background: #D4EFDF;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--primary);
+            background: #FADBD8;
+        }
+
+        .option-emoji {
+            font-size: clamp(2.3rem, 5vw, 3.3rem);
+            line-height: 1.1;
+        }
+
+        .option-label {
+            font-size: clamp(0.98rem, 1.7vw, 1.2rem);
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .test-feedback {
+            margin-top: 16px;
+            min-height: 36px;
+            font-size: clamp(1rem, 1.8vw, 1.28rem);
+            font-weight: bold;
+            line-height: 1.35;
+        }
+
+        .next-q-btn {
+            margin-top: 12px;
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #219150;
+            display: none;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: clamp(20px, 4vw, 32px) 16px;
+            background: #FFFBEB;
+            border: 4px solid var(--accent);
+            border-radius: var(--radius-lg);
+            display: none;
+        }
+
+        .result-score {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 900;
+            color: var(--purple);
+            margin: 10px 0;
+        }
+
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-size: clamp(1rem, 1.7vw, 1.18rem);
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #c94a4a;
+            margin-top: 12px;
+        }
+
+        /* ==================== MOBILE SPECIFIC TUNING ==================== */
+        @media (max-width: 600px) {
+            .voice-status span.voice-label {
+                display: none;
+            }
+
+            .main-nav {
+                display: flex;
+                overflow-x: auto;
+                scrollbar-width: none;
+                padding-bottom: 6px;
+                gap: 8px;
+            }
+
+            .main-nav::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-btn {
+                flex: 0 0 auto;
+                min-width: 96px;
+                padding: 10px 10px;
+                border-radius: var(--radius-sm);
+            }
+
+            .grid-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ==================== TABLET SPECIFIC TUNING ==================== */
+        @media (min-width: 601px) and (max-width: 1024px) {
+            .grid-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            text-align: center;
+            padding: 14px 16px;
+            font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="brand-logo">🦁</div>
+        <div class="brand-text">
+            <h1>KidsEnglish Academy</h1>
+            <p>Telefon • Planshet • PC • 5–7 yosh</p>
+        </div>
+    </div>
+    <div class="header-stats">
+        <button class="voice-status" onclick="testVoice()" title="Ovozni tekshirish">
+            🔊 <span class="voice-label">Ovoz</span>
+        </button>
+        <div class="badge">⭐ <span id="totalStars">0</span></div>
+    </div>
+</header>
+
+<nav class="main-nav" aria-label="Asosiy bo'limlar">
+    <button class="nav-btn active" data-tab="animals" onclick="switchTab('animals')">
+        <span class="nav-icon">🦁</span>
+        <span>Hayvonlar</span>
+    </button>
+    <button class="nav-btn" data-tab="letters" onclick="switchTab('letters')">
+        <span class="nav-icon">🔤</span>
+        <span>Harflar</span>
+    </button>
+    <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')">
+        <span class="nav-icon">📚</span>
+        <span>Lug‘at</span>
+    </button>
+    <button class="nav-btn" data-tab="speaking" onclick="switchTab('speaking')">
+        <span class="nav-icon">🗣️</span>
+        <span>Gaplashish</span>
+    </button>
+    <button class="nav-btn" data-tab="test" onclick="switchTab('test')">
+        <span class="nav-icon">🏆</span>
+        <span>15 Test</span>
+    </button>
+</nav>
+
+<main>
+    <!-- 1. HAYVONLAR -->
+    <section id="animals" class="panel active">
+        <div class="section-header">
+            <h2>🦁 Inglizcha Hayvonlar Dunyosi</h2>
+            <p>Kartochkani bosing — hayvonning inglizcha nomini eshitasiz va ⭐ yulduzcha olasiz!</p>
+        </div>
+        <div class="filter-bar">
+            <button class="filter-pill active" onclick="filterAnimals('all', this)">Hammasi (18)</button>
+            <button class="filter-pill" onclick="filterAnimals('wild', this)">Yovvoyi</button>
+            <button class="filter-pill" onclick="filterAnimals('pet', this)">Uy hayvonlari</button>
+            <button class="filter-pill" onclick="filterAnimals('bird_sea', this)">Qush va Suv</button>
+        </div>
+        <div class="grid-cards" id="animalsGrid"></div>
+    </section>
+
+    <!-- 2. HARFLAR -->
+    <section id="letters" class="panel">
+        <div class="section-header">
+            <h2>🔤 Ingliz Alifbosi (A – Z)</h2>
+            <p>Harfni bosing — harf va u boshlanadigan inglizcha so‘z ovozda aytiladi.</p>
+        </div>
+        <div class="grid-cards" id="lettersGrid"></div>
+    </section>
+
+    <!-- 3. LUG'AT -->
+    <section id="vocab" class="panel">
+        <div class="section-header">
+            <h2>📚 Kunlik Asosiy Lug‘at</h2>
+            <p>Ranglar, mevalar, raqamlar, oila va harakatlar bo‘yicha so‘z boyligini oshiring.</p>
+        </div>
+        <div class="filter-bar" id="vocabFilters"></div>
+        <div class="grid-cards" id="vocabGrid"></div>
+    </section>
+
+    <!-- 4. GAPLASHISH -->
+    <section id="speaking" class="panel">
+        <div class="section-header">
+            <h2>🗣️ Gaplashish va Tayyor Iboralar</h2>
+            <p>Kundalik sodda inglizcha gaplarni tinglang va bola bilan birga takrorlang.</p>
+        </div>
+        <div class="phrases-list" id="phrasesList"></div>
+    </section>
+
+    <!-- 5. 15 TA HAYVON TESTI -->
+    <section id="test" class="panel">
+        <div class="section-header">
+            <h2>🏆 15 Savoldan Iborat Hayvonlar Testi</h2>
+            <p>Barcha 15 ta savol faqat hayvonlar haqida! Diqqat bilan tinglang va to‘g‘ri javobni bosing.</p>
+        </div>
+
+        <div class="test-container">
+            <div id="testActiveArea">
+                <div class="test-top-bar">
+                    <span>Savol: <strong id="qNumber">1</strong> / 15</span>
+                    <span>To‘g‘ri: <strong id="qCorrect">0</strong> / 15</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-type-pill" id="qTypeBadge">Savol turi</div>
+                    <h3 class="question-title" id="qTitle">Savol yuklanmoqda...</h3>
+                    <button class="audio-test-btn" id="playQAudioBtn" onclick="playCurrentQuestionAudio()">
+                        🔊 Qayta eshitish
+                    </button>
+
+                    <div class="options-grid" id="optionsGrid"></div>
+                    <div class="test-feedback" id="testFeedback"></div>
+                    <button class="next-q-btn" id="nextQBtn" onclick="nextQuestion()">Keyingi savol ➡️</button>
+                </div>
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <div style="font-size: 3.2rem;">🏅</div>
+                <h2>15 ta Hayvon Testi Yakunlandi!</h2>
+                <div class="result-score" id="finalScoreText">0 / 15</div>
+                <p id="finalComment" style="font-size: clamp(1rem, 1.7vw, 1.18rem); color: #444;"></p>
+                <button class="restart-btn" onclick="startAnimalTest()">🔄 Qaytadan boshlash</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    KidsEnglish Academy • Telefon, Planshet va Kompyuter uchun moslashtirilgan
+</footer>
+
+<script>
+    const animalsData = [
+        { eng: "Lion", uz: "Sher", emoji: "🦁", cat: "wild", soundDesc: "Roar!" },
+        { eng: "Elephant", uz: "Fil", emoji: "🐘", cat: "wild", soundDesc: "Pawoo!" },
+        { eng: "Tiger", uz: "Yo‘lbars", emoji: "🐯", cat: "wild", soundDesc: "Grrr!" },
+        { eng: "Monkey", uz: "Maymun", emoji: "🐵", cat: "wild", soundDesc: "Ooh-ooh!" },
+        { eng: "Bear", uz: "Ayiq", emoji: "🐻", cat: "wild", soundDesc: "Growl!" },
+        { eng: "Zebra", uz: "Zebra", emoji: "🦓", cat: "wild", soundDesc: "Neigh!" },
+        { eng: "Giraffe", uz: "Jirafa", emoji: "🦒", cat: "wild", soundDesc: "Tall neck!" },
+        { eng: "Fox", uz: "Tulki", emoji: "🦊", cat: "wild", soundDesc: "Yip!" },
+        { eng: "Wolf", uz: "Bo‘ri", emoji: "🐺", cat: "wild", soundDesc: "Awoo!" },
+        { eng: "Cat", uz: "Mushuk", emoji: "🐱", cat: "pet", soundDesc: "Meow!" },
+        { eng: "Dog", uz: "Kuchuk", emoji: "🐶", cat: "pet", soundDesc: "Woof!" },
+        { eng: "Rabbit", uz: "Quyon", emoji: "🐰", cat: "pet", soundDesc: "Hop-hop!" },
+        { eng: "Horse", uz: "Ot", emoji: "🐴", cat: "pet", soundDesc: "Neigh!" },
+        { eng: "Cow", uz: "Sigir", emoji: "🐮", cat: "pet", soundDesc: "Moo!" },
+        { eng: "Duck", uz: "O‘rdak", emoji: "🦆", cat: "bird_sea", soundDesc: "Quack!" },
+        { eng: "Owl", uz: "Boyo‘g‘li", emoji: "🦉", cat: "bird_sea", soundDesc: "Hoo-hoo!" },
+        { eng: "Fish", uz: "Baliq", emoji: "🐟", cat: "bird_sea", soundDesc: "Blub-blub!" },
+        { eng: "Dolphin", uz: "Delfin", emoji: "🐬", cat: "bird_sea", soundDesc: "Click-click!" }
+    ];
+
+    const lettersData = [
+        { letter: "A", word: "Apple", uz: "Olma", emoji: "🍎" },
+        { letter: "B", word: "Ball", uz: "Koptok", emoji: "⚽" },
+        { letter: "C", word: "Cat", uz: "Mushuk", emoji: "🐱" },
+        { letter: "D", word: "Dog", uz: "Kuchuk", emoji: "🐶" },
+        { letter: "E", word: "Elephant", uz: "Fil", emoji: "🐘" },
+        { letter: "F", word: "Fish", uz: "Baliq", emoji: "🐟" },
+        { letter: "G", word: "Grapes", uz: "Uzum", emoji: "🍇" },
+        { letter: "H", word: "House", uz: "Uy", emoji: "🏠" },
+        { letter: "I", word: "Ice cream", uz: "Muzqaymoq", emoji: "🍨" },
+        { letter: "J", word: "Juice", uz: "Sharbat", emoji: "🧃" },
+        { letter: "K", word: "Kite", uz: "Varvarak", emoji: "🪁" },
+        { letter: "L", word: "Lion", uz: "Sher", emoji: "🦁" },
+        { letter: "M", word: "Moon", uz: "Oy", emoji: "🌙" },
+        { letter: "N", word: "Nest", uz: "Uya", emoji: "🪺" },
+        { letter: "O", word: "Orange", uz: "Apelsin", emoji: "🍊" },
+        { letter: "P", word: "Pizza", uz: "Pitsa", emoji: "🍕" },
+        { letter: "Q", word: "Queen", uz: "Malika", emoji: "👸" },
+        { letter: "R", word: "Rainbow", uz: "Kamalak", emoji: "🌈" },
+        { letter: "S", word: "Sun", uz: "Quyosh", emoji: "☀️" },
+        { letter: "T", word: "Tree", uz: "Daraxt", emoji: "🌳" },
+        { letter: "U", word: "Umbrella", uz: "Soyabon", emoji: "☂️" },
+        { letter: "V", word: "Van", uz: "Furqon", emoji: "🚐" },
+        { letter: "W", word: "Whale", uz: "Kit", emoji: "🐳" },
+        { letter: "X", word: "Xylophone", uz: "Ksilofon", emoji: "🎹" },
+        { letter: "Y", word: "Yacht", uz: "Yaxta", emoji: "🛥️" },
+        { letter: "Z", word: "Zebra", uz: "Zebra", emoji: "🦓" }
+    ];
+
+    const vocabData = [
+        { eng: "Red", uz: "Qizil", emoji: "🔴", cat: "Ranglar" },
+        { eng: "Blue", uz: "Ko‘k", emoji: "🔵", cat: "Ranglar" },
+        { eng: "Yellow", uz: "Sariq", emoji: "🟡", cat: "Ranglar" },
+        { eng: "Green", uz: "Yashil", emoji: "🟢", cat: "Ranglar" },
+        { eng: "Pink", uz: "Pushti", emoji: "🩷", cat: "Ranglar" },
+        { eng: "Black", uz: "Qora", emoji: "⚫", cat: "Ranglar" },
+        { eng: "Apple", uz: "Olma", emoji: "🍎", cat: "Mevalar" },
+        { eng: "Banana", uz: "Banan", emoji: "🍌", cat: "Mevalar" },
+        { eng: "Strawberry", uz: "Qulupnay", emoji: "🍓", cat: "Mevalar" },
+        { eng: "Watermelon", uz: "Tarvuz", emoji: "🍉", cat: "Mevalar" },
+        { eng: "One", uz: "Bir (1)", emoji: "1️⃣", cat: "Raqamlar" },
+        { eng: "Two", uz: "Ikki (2)", emoji: "2️⃣", cat: "Raqamlar" },
+        { eng: "Three", uz: "Uch (3)", emoji: "3️⃣", cat: "Raqamlar" },
+        { eng: "Four", uz: "To‘rt (4)", emoji: "4️⃣", cat: "Raqamlar" },
+        { eng: "Five", uz: "Besh (5)", emoji: "5️⃣", cat: "Raqamlar" },
+        { eng: "Ten", uz: "O‘n (10)", emoji: "🔟", cat: "Raqamlar" },
+        { eng: "Mother", uz: "Ona", emoji: "👩", cat: "Oila" },
+        { eng: "Father", uz: "Ota", emoji: "👨", cat: "Oila" },
+        { eng: "Sister", uz: "Opa / Singil", emoji: "👧", cat: "Oila" },
+        { eng: "Brother", uz: "Aka / Uka", emoji: "👦", cat: "Oila" },
+        { eng: "Run", uz: "Yugurmoq", emoji: "🏃", cat: "Harakatlar" },
+        { eng: "Jump", uz: "Sakramoq", emoji: "🦘", cat: "Harakatlar" },
+        { eng: "Sleep", uz: "Uxlamoq", emoji: "😴", cat: "Harakatlar" },
+        { eng: "Sing", uz: "Kuylamoq", emoji: "🎤", cat: "Harakatlar" }
+    ];
+
+    const speakingPhrases = [
+        { eng: "Hello! How are you?", pron: "Helou! Hau ar yu?", uz: "Salom! Qalaysiz?", emoji: "👋" },
+        { eng: "I am fine, thank you!", pron: "Ay em fayn, senk yu!", uz: "Men yaxshiman, rahmat!", emoji: "😊" },
+        { eng: "My name is Ali.", pron: "May neym iz Ali.", uz: "Mening ismim Ali.", emoji: "🧒" },
+        { eng: "I am six years old.", pron: "Ay em siks yirz old.", uz: "Men olti yoshdaman.", emoji: "🎂" },
+        { eng: "I like lions and cats.", pron: "Ay layk layonz end kets.", uz: "Menga sherlar va mushuklar yoqadi.", emoji: "🦁" },
+        { eng: "This is a big elephant.", pron: "Dis iz e big elifent.", uz: "Bu katta fil.", emoji: "🐘" },
+        { eng: "Please help me.", pron: "Pliz help mi.", uz: "Iltimos, menga yordam bering.", emoji: "🙏" },
+        { eng: "Good morning, Mom!", pron: "Gud morning, Mom!", uz: "Xayrli tong, Oyi!", emoji: "🌅" },
+        { eng: "Good night, Dad!", pron: "Gud nayt, Ded!", uz: "Xayrli tun, Dada!", emoji: "🌙" },
+        { eng: "Let's play together!", pron: "Lets pley tugether!", uz: "Keling, birga o‘ynaymiz!", emoji: "🎈" },
+        { eng: "I can run fast.", pron: "Ay ken ran fest.", uz: "Men tez yugura olaman.", emoji: "⚡" },
+        { eng: "Goodbye! See you soon!", pron: "Gudbay! Si yu sun!", uz: "Xayr! Tez orada ko‘rishamiz!", emoji: "👋" }
+    ];
+
+    let totalStars = 0;
+    let currentTestQuestions = [];
+    let currentQIndex = 0;
+    let testCorrectCount = 0;
+    let answeredCurrentQ = false;
+
+    function addStars(count) {
+        totalStars += count;
+        document.getElementById("totalStars").textContent = totalStars;
+    }
+
+    function speak(text, onEndCallback = null, elementToHighlight = null) {
+        if (!('speechSynthesis' in window)) {
+            if (onEndCallback) onEndCallback();
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.85;
+        utter.pitch = 1.12;
+
+        if (elementToHighlight) {
+            elementToHighlight.classList.add("speaking");
+        }
+
+        utter.onend = () => {
+            if (elementToHighlight) elementToHighlight.classList.remove("speaking");
+            if (onEndCallback) onEndCallback();
+        };
+
+        utter.onerror = () => {
+            if (elementToHighlight) elementToHighlight.classList.remove("speaking");
+            if (onEndCallback) onEndCallback();
+        };
+
+        window.speechSynthesis.speak(utter);
+    }
+
+    function testVoice() {
+        speak("Hello! Let's learn English together!");
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            const isActive = btn.dataset.tab === tabName;
+            btn.classList.toggle("active", isActive);
+            if (isActive && window.innerWidth <= 600) {
+                btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            }
+        });
+        document.querySelectorAll(".panel").forEach(panel => {
+            panel.classList.toggle("active", panel.id === tabName);
+        });
+        if (tabName === "test" && currentTestQuestions.length === 0) {
+            startAnimalTest();
+        }
+    }
+
+    function renderAnimals(filter = "all") {
+        const grid = document.getElementById("animalsGrid");
+        grid.innerHTML = "";
+        const filtered = filter === "all" ? animalsData : animalsData.filter(a => a.cat === filter);
+
+        filtered.forEach(animal => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <span class="card-emoji">${animal.emoji}</span>
+                <div class="card-eng">${animal.eng}</div>
+                <div class="card-uz">${animal.uz}</div>
+                <span class="card-tag">🔊 ${animal.soundDesc}</span>
+            `;
+            card.onclick = () => {
+                speak(`${animal.eng}. ${animal.eng}!`, null, card);
+                addStars(1);
+            };
+            grid.appendChild(card);
+        });
+    }
+
+    function filterAnimals(cat, btnElement) {
+        document.querySelectorAll("#animals .filter-pill").forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+        renderAnimals(cat);
+    }
+
+    function renderLetters() {
+        const grid = document.getElementById("lettersGrid");
+        grid.innerHTML = "";
+
+        lettersData.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div class="card-letter">${item.letter}</div>
+                <span class="card-emoji" style="margin:4px 0;">${item.emoji}</span>
+                <div class="card-eng">${item.word}</div>
+                <div class="card-uz">${item.uz}</div>
+            `;
+            card.onclick = () => {
+                speak(item.letter, () => {
+                    setTimeout(() => speak(`${item.letter} is for ${item.word}`), 200);
+                }, card);
+                addStars(1);
+            };
+            grid.appendChild(card);
+        });
+    }
+
+    function renderVocabFilters() {
+        const categories = ["Hammasi", "Ranglar", "Mevalar", "Raqamlar", "Oila", "Harakatlar"];
+        const bar = document.getElementById("vocabFilters");
+        bar.innerHTML = "";
+
+        categories.forEach((cat, idx) => {
+            const btn = document.createElement("button");
+            btn.className = `filter-pill ${idx === 0 ? "active" : ""}`;
+            btn.textContent = cat;
+            btn.onclick = () => {
+                bar.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderVocab(cat === "Hammasi" ? "all" : cat);
+            };
+            bar.appendChild(btn);
+        });
+    }
+
+    function renderVocab(cat = "all") {
+        const grid = document.getElementById("vocabGrid");
+        grid.innerHTML = "";
+        const list = cat === "all" ? vocabData : vocabData.filter(v => v.cat === cat);
+
+        list.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <span class="card-emoji">${item.emoji}</span>
+                <div class="card-eng">${item.eng}</div>
+                <div class="card-uz">${item.uz}</div>
+                <span class="card-tag">${item.cat}</span>
+            `;
+            card.onclick = () => {
+                speak(item.eng, null, card);
+                addStars(1);
+            };
+            grid.appendChild(card);
+        });
+    }
+
+    function renderSpeaking() {
+        const container = document.getElementById("phrasesList");
+        container.innerHTML = "";
+
+        speakingPhrases.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "phrase-card";
+            row.innerHTML = `
+                <div class="phrase-emoji">${item.emoji}</div>
+                <div class="phrase-text">
+                    <div class="phrase-eng">${item.eng}</div>
+                    <div class="phrase-pron">[${item.pron}]</div>
+                    <div class="phrase-uz">${item.uz}</div>
+                </div>
+                <button class="listen-btn" aria-label="Eshitish">🔊</button>
+            `;
+            row.onclick = () => {
+                speak(item.eng, null, row);
+                addStars(1);
+            };
+            container.appendChild(row);
+        });
+    }
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function startAnimalTest() {
+        testCorrectCount = 0;
+        currentQIndex = 0;
+        document.getElementById("resultBox").style.display = "none";
+        document.getElementById("testActiveArea").style.display = "block";
+
+        const selectedAnimals = shuffleArray(animalsData).slice(0, 15);
+        currentTestQuestions = selectedAnimals.map((targetAnimal, index) => {
+            const distractors = shuffleArray(
+                animalsData.filter(a => a.eng !== targetAnimal.eng)
+            ).slice(0, 3);
+            const options = shuffleArray([targetAnimal, ...distractors]);
+            return { index: index + 1, mode: index % 3, target: targetAnimal, options };
+        });
+
+        renderTestQuestion();
+    }
+
+    function renderTestQuestion() {
+        answeredCurrentQ = false;
+        const q = currentTestQuestions[currentQIndex];
+
+        document.getElementById("qNumber").textContent = q.index;
+        document.getElementById("qCorrect").textContent = testCorrectCount;
+        document.getElementById("progressFill").style.width = `${((q.index - 1) / 15) * 100}%`;
+        document.getElementById("testFeedback").textContent = "";
+        document.getElementById("nextQBtn").style.display = "none";
+
+        const badge = document.getElementById("qTypeBadge");
+        const title = document.getElementById("qTitle");
+        const audioBtn = document.getElementById("playQAudioBtn");
+        const optionsGrid = document.getElementById("optionsGrid");
+        optionsGrid.innerHTML = "";
+
+        if (q.mode === 0) {
+            badge.textContent = `🎧 ${q.index}-savol • Tinglab topish`;
+            title.textContent = "Inglizcha aytilgan hayvon rasmini bosing:";
+            audioBtn.style.display = "inline-block";
+        } else if (q.mode === 1) {
+            badge.textContent = `🇺🇿➡️🇬🇧 ${q.index}-savol • O‘zbekcha-Inglizcha`;
+            title.textContent = `O‘zbekchasi "${q.target.uz}" bo‘lgan hayvon qaysi?`;
+            audioBtn.style.display = "inline-block";
+        } else {
+            badge.textContent = `🖼️ ${q.index}-savol • Rasmga qarab so‘z topish`;
+            title.innerHTML = `<span style="font-size:clamp(2.8rem, 7vw, 4.2rem); display:block; margin:4px 0;">${q.target.emoji}</span>Bu hayvonning inglizcha nomi nima?`;
+            audioBtn.style.display = "none";
+        }
+
+        q.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+
+            if (q.mode === 2) {
+                btn.innerHTML = `<div class="option-label" style="font-size:clamp(1.1rem, 2vw, 1.35rem);">${opt.eng}</div>`;
+            } else {
+                btn.innerHTML = `
+                    <span class="option-emoji">${opt.emoji}</span>
+                    <div class="option-label">${opt.eng}</div>
+                `;
+            }
+
+            btn.onclick = () => handleTestAnswer(opt, btn, q);
+            optionsGrid.appendChild(btn);
+        });
+
+        if (q.mode !== 2) {
+            setTimeout(() => speak(q.target.eng), 350);
+        }
+    }
+
+    function playCurrentQuestionAudio() {
+        const q = currentTestQuestions[currentQIndex];
+        if (q) speak(q.target.eng);
+    }
+
+    function handleTestAnswer(selectedOption, clickedBtn, q) {
+        if (answeredCurrentQ) return;
+        answeredCurrentQ = true;
+
+        const allOptionBtns = document.querySelectorAll("#optionsGrid .option-btn");
+        allOptionBtns.forEach(b => b.disabled = true);
+
+        const feedback = document.getElementById("testFeedback");
+        const nextBtn = document.getElementById("nextQBtn");
+
+        if (selectedOption.eng === q.target.eng) {
+            clickedBtn.classList.add("correct");
+            testCorrectCount++;
+            addStars(2);
+            document.getElementById("qCorrect").textContent = testCorrectCount;
+            feedback.style.color = "#219150";
+            feedback.textContent = `🎉 Barakalla! Bu "${q.target.eng}" (${q.target.uz})! +2 ⭐`;
+            speak(`Awesome! ${q.target.eng}!`);
+        } else {
+            clickedBtn.classList.add("wrong");
+            allOptionBtns.forEach(b => {
+                if (b.textContent.includes(q.target.eng)) b.classList.add("correct");
+            });
+            feedback.style.color = "#c0392b";
+            feedback.textContent = `😊 To‘g‘ri javob: "${q.target.eng}" (${q.target.uz})`;
+            speak(`It is ${q.target.eng}`);
+        }
+
+        nextBtn.style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+        currentQIndex++;
+        if (currentQIndex < 15) {
+            renderTestQuestion();
+        } else {
+            showFinalTestResult();
+        }
+    }
+
+    function showFinalTestResult() {
+        document.getElementById("progressFill").style.width = "100%";
+        document.getElementById("testActiveArea").style.display = "none";
+        const resBox = document.getElementById("resultBox");
+        resBox.style.display = "block";
+        document.getElementById("finalScoreText").textContent = `${testCorrectCount} / 15`;
+
+        const comment = document.getElementById("finalComment");
+        if (testCorrectCount >= 13) {
+            comment.textContent = "🌟 Ajoyib natija! Siz haqiqiy hayvonlar bilimdoni ekansiz!";
+            addStars(10);
+            speak("Super job! You are amazing!");
+        } else if (testCorrectCount >= 9) {
+            comment.textContent = "👏 Juda yaxshi! Yana bir marta mashq qilsangiz 15/15 ham bo‘ladi!";
+            addStars(5);
+            speak("Good job! Keep practicing!");
+        } else {
+            comment.textContent = "💪 Yaxshi boshlanish! 'Hayvonlar' bo‘limida so‘zlarni yana bir bor tinglab, testni qayta ishlang!";
+            speak("Nice try! Let's practice more!");
+        }
+    }
+
+    renderAnimals();
+    renderLetters();
+    renderVocabFilters();
+    renderVocab();
+    renderSpeaking();
+</script>
+
+</body>
+</html>
